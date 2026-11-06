@@ -1019,7 +1019,7 @@ FTYPE single_pitch::est(FTYPE * x){
   refine(x, 1e-6);
   estOrder = model_order_selection(x, 0.0);
 
-  if( estOrder >= 0 )
+  if( estOrder > 0 )
     return omega_0h[estOrder-1];
   else
     return 0.0;
@@ -1031,7 +1031,7 @@ FTYPE single_pitch::est(FTYPE * x, FTYPE lnBFZeroOrder, FTYPE eps){
   refine(x, eps);
   estOrder = model_order_selection(x, lnBFZeroOrder);
 
-  if( estOrder >= 0 )
+  if( estOrder > 0 )
     return omega_0h[estOrder-1];
   else
     return 0.0;
